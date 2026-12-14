@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam | Creative Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --ink:#171717;
+  --paper:#f6f2e9;
+  --blue:#4d55f5;
+  --pink:#ff6f91;
+  --lime:#d9ff63;
+  --orange:#ff9b54;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans','Noto Sans Georgian',sans-serif;
+  overflow-x:hidden;
+}
+a {color:inherit;text-decoration:none}
+
+.nav {
+  position:fixed;
+  z-index:20;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(940px,calc(100% - 32px));
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  background:#f6f2e9dc;
+  backdrop-filter:blur(16px);
+  border:1px solid #17171720;
+  border-radius:50px;
+}
+.logo {font-weight:900;letter-spacing:-1px}
+.navlinks {
+  display:flex;
+  gap:22px;
+  font-size:12px;
+  font-weight:700;
+}
+.navlinks a:hover {color:var(--blue)}
+
+.hero {
+  min-height:100vh;
+  padding:145px max(7vw,24px) 70px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+}
+.kicker {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.4px;
+}
+.dot {
+  width:9px;
+  height:9px;
+  background:#7cae39;
+  border-radius:50%;
+  box-shadow:0 0 0 5px #7cae3920;
+}
+h1 {
+  font-size:clamp(64px,12vw,160px);
+  line-height:.88;
+  letter-spacing:-.095em;
+  margin:28px 0 24px;
+  max-width:1000px;
+  font-weight:900;
+  position:relative;
+  z-index:2;
+}
+h1 .blue {color:var(--blue);display:inline-block}
+
+.hero-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  max-width:930px;
+}
+.intro {
+  font-size:clamp(16px,2vw,21px);
+  line-height:1.55;
+  max-width:520px;
+}
+.pill {
+  background:var(--ink);
+  color:white;
+  border-radius:40px;
+  padding:15px 22px;
+  font-size:13px;
+  font-weight:800;
+  display:inline-block;
+  transition:.25s;
+}
+.pill:hover {
+  background:var(--blue);
+  transform:translateY(-4px);
+}
+
+.shape {position:absolute;pointer-events:none}
+.sun {
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:var(--pink);
+  right:12%;
+  top:19%;
+  animation:float 6s ease-in-out infinite;
+}
+.sun:after {
+  content:'✳';
+  position:absolute;
+  font-size:120px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-54%);
+  color:var(--ink);
+}
+.star {
+  font-size:90px;
+  color:var(--orange);
+  right:8%;
+  bottom:18%;
+  animation:spin 18s linear infinite;
+}
+.scribble {
+  position:absolute;
+  width:150px;
+  height:80px;
+  border:4px solid var(--blue);
+  border-radius:50%;
+  transform:rotate(-25deg);
+  right:26%;
+  top:53%;
+  animation:wobble 5s ease-in-out infinite;
+}
+
+.ticker {
+  background:var(--lime);
+  overflow:hidden;
+  white-space:nowrap;
+  padding:15px 0;
+  border-block:1px solid var(--ink);
+}
+.ticker-track {
+  display:inline-block;
+  animation:marquee 24s linear infinite;
+  font-weight:900;
+  font-size:16px;
+  letter-spacing:2px;
+}
+.ticker span {margin:0 25px}
+
+section {padding:105px max(7vw,24px)}
+.section-tag {
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--blue);
+}
+.section-title {
+  font-size:clamp(42px,7vw,86px);
+  letter-spacing:-.07em;
+  line-height:.95;
+  margin:16px 0 42px;
+  font-weight:900;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8vw;
+  align-items:center;
+}
+.about-copy {
+  font-size:18px;
+  line-height:1.8;
+  max-width:600px;
+}
+.about-copy strong {
+  background:var(--lime);
+  padding:2px 5px;
+}
+
+.profile-card {
+  background:var(--blue);
+  color:white;
+  min-height:390px;
+  border-radius:28px;
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transform:rotate(2deg);
+  box-shadow:12px 12px 0 var(--ink);
+}
+.profile-card .big {
+  font-size:clamp(65px,9vw,115px);
+  font-weight:900;
+  letter-spacing:-.1em;
+  line-height:.85;
+}
+.profile-card .sticker {
+  position:absolute;
+  right:25px;
+  top:35px;
+  background:var(--lime);
+  color:var(--ink);
+  border-radius:50%;
+  width:105px;
+  height:105px;
+  display:grid;
+  place-items:center;
+  font-size:35px;
+  animation:spin 20s linear infinite;
+}
+
+.skills {background:#171717;color:white}
+.skills .section-tag {color:var(--lime)}
+.skill-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:35px;
+}
+.skill {
+  border:1px solid #ffffff50;
+  border-radius:50px;
+  padding:15px 22px;
+  font-size:16px;
+  font-weight:700;
+  transition:.25s;
+}
+.skill:hover {
+  background:var(--lime);
+  color:var(--ink);
+  border-color:var(--lime);
+  transform:rotate(-3deg) scale(1.04);
+}
+
+.projects {background:var(--pink)}
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.project {
+  min-height:280px;
+  border:1px solid var(--ink);
+  border-radius:22px;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:var(--paper);
+  transition:.3s;
+}
+.project:hover {
+  transform:translateY(-8px) rotate(-1deg);
+  box-shadow:8px 8px 0 var(--ink);
+}
+.project:nth-child(2) {background:var(--lime)}
+.project .number {font-size:13px;font-weight:900}
+.project h3 {
+  font-size:clamp(26px,4vw,42px);
+  letter-spacing:-.06em;
+  line-height:1;
+  margin:35px 0 10px;
+}
+.project p {line-height:1.6}
+.project .status {
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.contact {
+  background:var(--blue);
+  color:white;
+  text-align:center;
+}
+.contact .section-tag {color:var(--lime)}
+.contact .section-title {
+  max-width:850px;
+  margin:20px auto 30px;
+}
+.contact p {font-size:17px;line-height:1.7}
+.contact .pill {
+  background:var(--lime);
+  color:var(--ink);
+  margin-top:20px;
+}
+.contact .pill:hover {background:white}
+.contact-links {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.contact .pill.linkedin {
+  background:transparent;
+  color:white;
+  border:1px solid #ffffff90;
+}
+.contact .pill.linkedin:hover {
+  background:white;
+  color:var(--ink);
+}
+
+footer {
+  padding:22px max(7vw,24px);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-24px) rotate(8deg)}
+}
+@keyframes spin {to {transform:rotate(360deg)}}
+@keyframes wobble {
+  0%,100% {transform:rotate(-25deg) scale(1)}
+  50% {transform:rotate(-12deg) scale(1.12)}
+}
+@keyframes marquee {to {transform:translateX(-50%)}}
+
+@media(max-width:700px) {
+  .nav {padding:10px 14px}
+  .navlinks {gap:10px;font-size:10px}
+  .hero {padding-top:140px}
+  .sun {width:125px;height:125px;right:5%;top:22%}
+  .sun:after {font-size:65px}
+  .star {font-size:55px}
+  .scribble {width:90px;right:18%}
+  .hero-bottom {display:block}
+  .hero-bottom .pill {margin-top:15px}
+  .about-grid,.project-grid {grid-template-columns:1fr}
+  .profile-card {min-height:300px}
+  .section-title {margin-bottom:28px}
+  section {padding-block:75px}
+  footer {flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#home">MARIAM✳</a>
+  <div class="navlinks">
+    <a href="#about">ჩემ შესახებ</a>
+    <a href="#skills">უნარები</a>
+    <a href="#projects">პროექტები</a>
+    <a href="#contact">კონტაქტი</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="kicker">
+    <span class="dot"></span>
+    კრეატიული გონება • კომუნიკაციის მომავალი
+  </div>
+
+  <h1>გამარჯობა,<br>მე ვარ <span class="blue">მარიამი.</span></h1>
+
+  <div class="hero-bottom">
+    <p class="intro">
+      საზოგადოებასთან ურთიერთობისა და კომუნიკაციის სტუდენტი,
+      რომელსაც უყვარს იდეების მოფიქრება, ადამიანებთან ურთიერთობა
+      და ბრენდებისთვის საინტერესო ისტორიების შექმნა.
+    </p>
+    <a class="pill" href="#projects">ჩემი ნამუშევრები ↓</a>
+  </div>
+
+  <div class="shape sun"></div>
+  <div class="shape scribble"></div>
+  <div class="shape star">✳</div>
+</header>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>IDEAS INTO IMPACT ✳</span>
+    <span>კრეატიულობა ✳ კომუნიკაცია ✳</span>
+    <span>IDEAS INTO IMPACT ✳</span>
+    <span>კრეატიულობა ✳ კომუნიკაცია ✳</span>
+    <span>IDEAS INTO IMPACT ✳</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-tag reveal">01 / ჩემ შესახებ</div>
+
+  <div class="about-grid">
+    <div class="reveal">
+      <h2 class="section-title">
+        ცნობისმოყვარე.<br>
+        კრეატიული.<br>
+        <span style="color:var(--blue)">მიზანდასახული.</span>
+      </h2>
+
+      <div class="about-copy">
+        <p>
+          მე ვარ მარიამი, <strong>19 წლის</strong>,
+          კავკასიის უნივერსიტეტის საზოგადოებასთან ურთიერთობისა
+          და კომუნიკაციის მიმართულების მეორე კურსის სტუდენტი.
+        </p>
+        <p>
+          განსაკუთრებით მაინტერესებს მარკეტინგი, ბრენდინგი
+          და სოციალური მედია. მიყვარს ახალი იდეების აღმოჩენა
+          და იმის გააზრება, როგორ შეიძლება სწორად შერჩეულმა
+          კომუნიკაციამ ბრენდსა და აუდიტორიას შორის ძლიერი
+          კავშირი შექმნას.
+        </p>
+        <p>
+          ვარ კომუნიკაბელური, პასუხისმგებლიანი და ორგანიზებული.
+          მსიამოვნებს გუნდური მუშაობა, ინიციატივის აღება
+          და პროექტების დაგეგმვა.
+        </p>
+      </div>
+    </div>
+
+    <div class="profile-card reveal">
+      <div class="sticker">✳</div>
+      <small>ჩემი პატარა მანიფესტი</small>
+      <div class="big">MAKE<br>IT<br>MATTER.</div>
+      <small>იდეა ყოველთვის რაღაცით იწყება.</small>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="section-tag reveal">02 / რა შემიძლია</div>
+  <h2 class="section-title reveal">
+    უნარები, რომლებსაც<br>ვავითარებ.
+  </h2>
+
+  <p class="reveal" style="max-width:560px;line-height:1.7;color:#d7d7d7">
+    მიყვარს სწავლა და ახალი შესაძლებლობების გამოცდა.
+    ეს არის უნარები და ინსტრუმენტები, რომლებსაც სწავლისა
+    და პროექტების დროს ვიყენებ.
+  </p>
+
+  <div class="skill-list reveal">
+    <span class="skill">კომუნიკაცია</span>
+    <span class="skill">გუნდური მუშაობა</span>
+    <span class="skill">ლიდერობა</span>
+    <span class="skill">პროექტების დაგეგმვა</span>
+    <span class="skill">კრეატიული აზროვნება</span>
+    <span class="skill">კვლევა</span>
+    <span class="skill">Microsoft Word</span>
+    <span class="skill">PowerPoint</span>
+    <span class="skill">Visual Studio Code</span>
+    <span class="skill">პრეზენტაციების მომზადება</span>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-tag reveal">03 / შერჩეული ნამუშევრები</div>
+  <h2 class="section-title reveal">
+    იდეები, რომლებიც<br>ფორმას იძენს.
+  </h2>
+
+  <div class="project-grid">
+    <article class="project reveal">
+      <div class="number">PROJECT 01 / სასწავლო კონცეფცია</div>
+      <div>
+        <h3>„უჩინარი სითბო“</h3>
+        <p>
+          Midea-სთვის შემუშავებული კამპანიის სასწავლო კონცეფცია,
+          რომლის მიზანია ზამთრის სეზონზე კონდიციონერის
+          გათბობის ფუნქციის წარმოჩენა.
+        </p>
+      </div>
+      <div class="status">უნივერსიტეტის სასწავლო ნამუშევარი</div>
+    </article>
+
+    <article class="project reveal">
+      <div class="number">INTEREST / მიმართულება</div>
+      <div>
+        <h3>ბრენდინგი და კომუნიკაცია</h3>
+        <p>
+          მაინტერესებს, როგორ ყალიბდება ბრენდის იდენტობა
+          და როგორ შეიძლება სწორი გზავნილით აუდიტორიასთან
+          კავშირის შექმნა.
+        </p>
+      </div>
+      <div class="status">პროფესიული ინტერესი</div>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-tag reveal">04 / დავუკავშირდეთ ერთმანეთს</div>
+
+  <h2 class="section-title reveal">
+    კარგი იდეები<br>საუბრისგან იწყება.
+  </h2>
+
+  <p class="reveal">
+    ღია ვარ ახალი გამოცდილების, თანამშრომლობისა
+    და საინტერესო ადამიანების გასაცნობად.
+  </p>
+
+  <div class="contact-links reveal">
+    <a class="pill" href="mailto:m_petriashvili4@cu.edu.ge">
+      მომწერე ელფოსტაზე ✉
+    </a>
+    <a class="pill linkedin"
+       href="https://www.linkedin.com/in/mariam-petriashvili-a0a569456/"
+       target="_blank" rel="noopener noreferrer">
+      LinkedIn ↗
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 MARIAM | CREATIVE PORTFOLIO</span>
+  <span>შექმნილია იდეებითა და ცნობისმოყვარეობით ✳</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
